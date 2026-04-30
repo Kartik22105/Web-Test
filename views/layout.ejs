@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="/blogs">Blogs</a>
+
+        <% if(currentUser){ %>
+            <span style="float:right;">
+                Welcome, <%= currentUser.email %>
+            </span>
+        <% } else { %>
+            <span style="float:right;">
+                <a href="/login">Login</a>
+            </span>
+        <% } %>
+    </nav>
+
+    <hr>    
+    <div class="container">
+        <%- body %>
+    </div>                          
+    <footer>
+        <p>Blog App</p>
+    </footer>
+
+</body>
+</html>
